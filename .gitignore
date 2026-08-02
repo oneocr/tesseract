@@ -1,0 +1,7 @@
+target/
+*.class
+dependency-reduced-pom.xml
+hs_err_pid*.log
+nb-configuration.xml
+.idea/
+*.iml
