@@ -5,3 +5,6 @@ hs_err_pid*.log
 nb-configuration.xml
 .idea/
 *.iml
+
+# PRPs live in the organisation-level prp folder (C:\user\code\oneocr\prp), out of every repository history
+prp/

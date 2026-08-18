@@ -1,4 +1,4 @@
-package xyz.jphil.win11_oneocr.tesseract;
+package oneocr.tesseract;
 
 import java.io.File;
 import java.nio.file.*;

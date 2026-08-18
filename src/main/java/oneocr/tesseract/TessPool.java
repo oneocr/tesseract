@@ -1,9 +1,9 @@
-package xyz.jphil.win11_oneocr.tesseract;
+package oneocr.tesseract;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.*;
-import static xyz.jphil.win11_oneocr.tesseract.TessLib.PSM_SINGLE_LINE;
+import static oneocr.tesseract.TessLib.PSM_SINGLE_LINE;
 
 /**
  * Keeps one initialised engine per language spec so probing and recognition never pay

@@ -1,4 +1,4 @@
-package xyz.jphil.win11_oneocr.tesseract;
+package oneocr.tesseract;
 
 import java.lang.foreign.*;
 import static java.lang.foreign.ValueLayout.*;

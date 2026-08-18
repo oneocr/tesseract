@@ -1,4 +1,4 @@
-package xyz.jphil.win11_oneocr.tesseract;
+package oneocr.tesseract;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -6,7 +6,7 @@ import java.lang.foreign.*;
 import static java.lang.foreign.ValueLayout.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import static xyz.jphil.win11_oneocr.tesseract.TessLib.*;
+import static oneocr.tesseract.TessLib.*;
 
 /**
  * One initialised Tesseract handle for one language spec. Holding several of these keeps the

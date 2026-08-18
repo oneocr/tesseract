@@ -1,4 +1,4 @@
-package xyz.jphil.win11_oneocr.tesseract;
+package oneocr.tesseract;
 
 import java.io.IOException;
 import java.net.URI;
@@ -6,9 +6,11 @@ import java.net.http.*;
 import java.nio.file.*;
 import java.time.Duration;
 
+import oneocr.api.OneOcrHomeDir;
+
 /**
  * Traineddata models are downloaded on first use and cached, so nothing is bundled
- * with the distribution. Cache lives at ~/xyz-jphil/win11_oneocr/tessdata.
+ * with the distribution. Cache lives at ~/oneocr/tessdata.
  */
 public final class TessData {
 
@@ -22,7 +24,7 @@ public final class TessData {
     private TessData() {}
 
     public static Path home() {
-        var dir = Path.of(System.getProperty("user.home"), "xyz-jphil", "win11_oneocr", "tessdata");
+        var dir = OneOcrHomeDir.get().resolve("tessdata");
         try {
             Files.createDirectories(dir.resolve("script"));
         } catch (IOException e) {

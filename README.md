@@ -1,4 +1,4 @@
-# xyz-jphil-win11_oneocr-tesseract
+# oneocr-tesseract
 
 A thin Java FFM binding to Tesseract 5, used as an optional second OCR pass for scripts Windows
 OneOCR cannot read.
@@ -11,7 +11,7 @@ confidence that still looks healthy. On a real bilingual court order it rendered
 `દેખીએ આપકે લીએ દો તીન question હૈ` as Devanagari `हेजीये खापडे सीखे हो तीन question है`.
 
 This module supplies the engine for a second pass that re-reads only the lines a confidence guard
-flags. The orchestration lives in `xyz-jphil-win11_oneocr-tools`; this module knows nothing about
+flags. The orchestration lives in `oneocr-cli`; this module knows nothing about
 OneOCR's output format.
 
 ## Why FFM rather than calling tesseract.exe
@@ -43,7 +43,7 @@ low-confidence English, and the absolute floor rejects scripts the probe cannot 
 ## Models
 
 Nothing is bundled. Traineddata is fetched on first use from `tessdata_best` and cached under
-`~/xyz-jphil/win11_oneocr/tessdata`. Pin the upstream revision with
+`~/oneocr/tessdata`. Pin the upstream revision with
 `-Doneocr.tessdata.revision=<sha-or-tag>` for reproducibility. A full nine-language Indic set is
 about 105 MB, which is exactly why it is not shipped.
 
