@@ -1,7 +1,18 @@
-# oneocr-tesseract
+<p align="center">
+  <a href="https://oneocr.github.io/"><img src="https://oneocr.github.io/assets/mark.svg" width="76" height="76" alt="oneocr"></a>
+</p>
 
-A thin Java FFM binding to Tesseract 5, used as an optional second OCR pass for scripts Windows
-OneOCR cannot read.
+<h1 align="center">oneocr-tesseract</h1>
+
+<p align="center">An optional Tesseract 5 second pass, for the scripts OneOCR cannot read.</p>
+
+<p align="center">
+  <a href="https://oneocr.github.io/">Website</a> ·
+  <a href="https://github.com/oneocr">All repositories</a> ·
+  <a href="https://oneocr.github.io/demo/sample-page.oneocr.xhtml">Live output</a>
+</p>
+
+---
 
 ## Why it exists
 
