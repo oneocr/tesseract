@@ -20,6 +20,9 @@ public final class TessEngine implements AutoCloseable {
     final MemorySegment handle;
     final String langSpec;
     boolean closed;
+    private BufferedImage lastImage;
+    private TessResult lastResult;
+    private int lastPsm, lastDpi;
 
     private TessEngine(String langSpec) throws IOException {
         this.langSpec = langSpec;
@@ -59,9 +62,21 @@ public final class TessEngine implements AutoCloseable {
         return this;
     }
 
-    /** Recognises an already-cropped region. {@code psm} is one of TessLib.PSM_*. */
+    /**
+     * Recognises an already-cropped region. {@code psm} is one of TessLib.PSM_*. Asked again about the picture it
+     * has just read, it answers from memory: a line is first checked for its language and then read.
+     */
     public TessResult recognize(BufferedImage image, int psm, int dpi) {
         if (closed) throw new IllegalStateException("engine closed");
+        if (image == lastImage && psm == lastPsm && dpi == lastDpi) return lastResult;
+        lastResult = read(image, psm, dpi);
+        lastImage = image;
+        lastPsm = psm;
+        lastDpi = dpi;
+        return lastResult;
+    }
+
+    private TessResult read(BufferedImage image, int psm, int dpi) {
         var w = image.getWidth();
         var h = image.getHeight();
         var gray = toGray(image);
@@ -112,7 +127,7 @@ public final class TessEngine implements AutoCloseable {
                     bw = r.get(JAVA_INT, 0) - x;
                     bh = b.get(JAVA_INT, 0) - y;
                 }
-                out.add(new TessWord(word, conf / 100.0, x, y, bw, bh));
+                out.add(new TessWord(Anusvara.restore(word), conf / 100.0, x, y, bw, bh));
             } while ((int) lib.iterNext.invoke(it, RIL_WORD) != 0);
         } finally {
             lib.iterDelete.invoke(it);
@@ -122,7 +137,7 @@ public final class TessEngine implements AutoCloseable {
 
     static String clean(String s) {
         if (s == null) return "";
-        return s.replace("\f", "").replace("\r", "").strip();
+        return Anusvara.restore(s.replace("\f", "").replace("\r", "").strip());
     }
 
     static byte[] toGray(BufferedImage img) {

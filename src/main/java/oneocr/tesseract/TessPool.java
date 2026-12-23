@@ -19,6 +19,8 @@ public final class TessPool implements AutoCloseable {
     final List<String> candidates;
     final String base;
     final int dpi;
+    /** The language the last line was recognised to be in. */
+    String latest;
 
     public TessPool(List<String> candidates, String base, int dpi) {
         this.candidates = candidates == null ? List.of() : List.copyOf(candidates);
@@ -59,6 +61,11 @@ public final class TessPool implements AutoCloseable {
                 + "Pass --tess-candidates (presets: " + TessLangs.presetNames() + ") or --tess-lang.");
         }
         var baseConf = engine(base).meanConfidence(lineImage, PSM_SINGLE_LINE, dpi);
+        // the language of the line before, first: where it fits this well, no other is going to fit better
+        if (latest != null) {
+            var again = new LangVote(latest, engine(TessLangs.with(latest, base)).meanConfidence(lineImage, PSM_SINGLE_LINE, dpi), baseConf);
+            if (again.accepted() && again.margin() >= LangVote.CLEAR_MARGIN) return again;
+        }
         var bestLang = (String) null;
         var best = -1;
         for (var lang : candidates) {
@@ -68,7 +75,10 @@ public final class TessPool implements AutoCloseable {
                 bestLang = lang;
             }
         }
-        return bestLang == null ? LangVote.NONE : new LangVote(bestLang, best, baseConf);
+        if (bestLang == null) return LangVote.NONE;
+        var vote = new LangVote(bestLang, best, baseConf);
+        if (vote.accepted()) latest = bestLang;
+        return vote;
     }
 
     /**
